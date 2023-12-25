@@ -11,7 +11,7 @@ weight: 3
 
 Hi there :wave: I am {{ site.author.name }}, a software engineer.
 
-I am passionate about building optimized and scalable software. Currently, I am working on infrastructure to serve ads machine learning models at <a href="https://www.meta.com/">Meta Platforms</a>.
+I am passionate about building optimized and scalable software. Currently, I am working on infrastructure for serving ads machine learning models at <a href="https://www.meta.com/">Meta Platforms</a>.
 
 Before this, I graduated from Cornell University with an M.Eng. in Computer Science, as well as a Bachelors double majoring in Computer Science and Statistics. During my studies, I primarily worked on machine learning systems; I was a software engineering intern working on autonomous car systems at <a href="https://www.argo.ai">Argo AI</a>, and before that, I also worked on UAV computer vision systems at <a href="https://garuda.io">Garuda Robotics</a>.
 
