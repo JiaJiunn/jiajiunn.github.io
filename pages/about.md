@@ -7,11 +7,13 @@ weight: 3
 
 # **About Me**
 
+<br>
+
 Hi there! :wave:<br>
 
 I am {{ site.author.name }}, a software engineer at Meta.
 
-I am passionate about building optimized and scalable software. In the past, I have primarily worked on machine learning systems, as a software engineering intern working on autonomous cars at <a href="https://www.argo.ai">Argo AI</a>. Before that, I also worked on UAV computer vision systems at <a href="https://garuda.io">Garuda Robotics</a>. I currently am working on the infrastructure for serving ads machine learning models at Meta.
+I am passionate about building optimized and scalable software. In the past, I have primarily worked on machine learning systems, as a software engineering intern working on autonomous cars at <a href="https://www.argo.ai">Argo AI</a>. Before that, I also worked on UAV computer vision systems at <a href="https://garuda.io">Garuda Robotics</a>. I currently am working on the infrastructure for serving ads machine learning models at <a href="https://www.meta.com/">Meta</a>.
 
 Feel free to reach out to me at <a href = "mailto: jiajiunn.a@gmail.com">jiajiunn.a@gmail.com</a> for a chat!
 

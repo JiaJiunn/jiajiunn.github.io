@@ -3,7 +3,7 @@ name: YOLOv3
 tools: [Tensorflow, Python, YOLOv3]
 image: /assets/yolo/test.png
 description: Implementing YOLOv3 in Tensorflow.
-external_url: https://github.com/JiaJiunn/yolo
+# external_url: https://github.com/JiaJiunn/yolo
 ---
 
 # Implementing YOLOv3 in Tensorflow
