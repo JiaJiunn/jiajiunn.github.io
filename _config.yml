@@ -1,7 +1,7 @@
 ### Site Settings ###
 title               : Jia Jiunn Ang
 description         : >-
-                      Hi! I am Jiunn, a software engineer at Meta.
+                      Hi! I'm Jiunn, a software engineer at Meta.
 baseurl             : ""
 repository          : JiaJiunn/jiajiunn.github.io
 remote_theme        : YoussefRaafatNasry/portfolYOU
