@@ -9,11 +9,11 @@ weight: 3
 
 <br>
 
-Hi there :wave: I am {{ site.author.name }}, a software engineer.
+Hi! I am {{ site.author.name }} :wave: a software engineer interested in systems optimization.
 
-I am passionate about building optimized and scalable software. Currently, I am working on infrastructure for serving ads machine learning models at <a href="https://www.meta.com/">Meta Platforms</a>.
+I currently work at <a href="https://www.meta.com/">Meta</a>, where I focus on optimizing ads machine learning models across various hardware. Recently, I have also been exploring leveraging agentic workflows to optimize our models (<a href="https://arxiv.org/abs/2512.23236">paper</a>, <a href="https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/">Meta blog</a>). 
 
-I previously graduated from Cornell University with an M.Eng. in Computer Science, as well as a Bachelors double majoring in Computer Science and Statistics. During my studies, I primarily worked on machine learning systems; I was a software engineering intern working on autonomous car systems at <a href="https://www.argo.ai">Argo AI</a>, and before that, I also worked on UAV computer vision systems at <a href="https://garuda.io">Garuda Robotics</a>.
+I previously graduated from Cornell University with an M.Eng. in Computer Science, as well as Bachelors double majoring in Computer Science and Statistics. During my studies, I also interned at <a href="https://en.wikipedia.org/wiki/Argo_AI">Argo AI</a>, where I worked on obstacle detection models for autonomous cars.
 
 I love learning about new works and ongoing explorations in the field. Feel free to reach out for a chat at <a href = "mailto: jiajiunn.a@gmail.com">jiajiunn.a@gmail.com</a>!
 
