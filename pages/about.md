@@ -9,7 +9,7 @@ weight: 3
 
 <br>
 
-Hi! I am {{ site.author.name }} :wave: a software engineer interested in systems optimization.
+Hi! I am {{ site.author.name }}, a software engineer interested in systems optimization :wave:
 
 I currently work at <a href="https://www.meta.com/">Meta</a>, where I focus on optimizing ads machine learning models across various hardware. Recently, I have also been exploring leveraging agentic workflows to optimize our models (<a href="https://arxiv.org/abs/2512.23236">paper</a>, <a href="https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/">Meta blog</a>). 
 

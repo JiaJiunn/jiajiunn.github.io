@@ -40,7 +40,7 @@ details[open] > .code-toggle {
 }
 </style>
 
-# Back To Basics: Optimizing Matmul on GPU using CUDA
+# Back To Basics: Optimizing Matmul on GPU
 
 <!-- <p style="font-size: 1.35rem;">Achieving the fastest submission on LeetGPU</p> -->
 
