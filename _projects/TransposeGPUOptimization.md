@@ -408,7 +408,9 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 
 </details>
 
-It still runs for **1.99 ms** at the 85.1st percentile, which is slower than our previous iteration. With that in mind, I reverted to the previous non-thread coarsened implementation to continue our optimization.
+It still runs for **1.99 ms** at the 85.1st percentile, which is slower than our previous iteration. My understanding is that thread coarsening only really helps with amortizing thread-level overhead, but unlike matmul, matrix transpose does not have much register-level data re-use opportunities. We can see this in the results: SM throughput reducing from 21.7% to 17.2% while DRAM throughput not change, suggesting SM-side overhead wins, but since the current transpose implementation is possibly memory-bound, it does not improve end-to-end performance. In fact, since thread coarsening could affect instruction dependencies and memory request scheduling, it could even lead to worse performance.
+
+With that in mind, I reverted to the previous non-thread coarsened implementation to continue our optimization.
 
 ## Iteration 5: Load Vectorization
 
@@ -544,11 +546,11 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 
 </details>
 
-This runs for **1.98 ms** at the 85.7th percentile. SM throughput is 8.1% and DRAM throughput 67.8%.
+This runs for **1.98 ms** at the 85.7th percentile. SM throughput is 8.1% and DRAM throughput 67.8%. This is not a large improvement either; my understanding is that in most applications, load vectorization helps by reducing memory instruction count (in this instance, 4 load instructions become 1). But vectorization does not inherently change the amount of data transferred, so the fact that we get roughly on-par runtime just suggests that the performance bottleneck does not lie in memory instruction issue throughput. Regardless, it should be helpful to keep this optimization, since vectorization can still reduce pressure on the instruction scheduler and memory instruction issue pipelines. This can still create potential headroom for subsequent optimizations.
 
 ## Fine-Tuning & Final Touch-Ups
 
-We fine-tune the tile size with load vectorization enabled, and finally get a runs of **1.80 ms** at the 99.4th percentile. SM throughput is 21.3% and DRAM throughput is 69.1%.
+After fine-tuning the tile size and adding the `__restrict__` type qualifier to enable further compiler optimizations, we finally get a run of **1.80 ms** at the 99.4th percentile. SM throughput is 21.3% and DRAM throughput is 69.1%.
 
 <details markdown="1" style="margin-bottom: 0.5rem;">
 <summary class="code-toggle">Show code</summary>
@@ -677,3 +679,5 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 </details>
 
 ![Results](/assets/transpose/results.png)
+
+To further boost the performance, I suspect we would need to focus the next optimizations on the memory subsystem. For instance, we could do a warp-level transpose on the registers (instead of using shared memory), with a 2D register tile to transpose. Obviously, the tile would be much smaller and likely needs to be fine-tuned to not cause any memory spillage, but I'll explore that in a future post.
