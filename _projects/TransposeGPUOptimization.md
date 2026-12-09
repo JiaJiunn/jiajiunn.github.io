@@ -410,7 +410,7 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 
 It still runs for **1.99 ms** at the 85.1st percentile, which is slower than our previous iteration. With that in mind, I reverted to the previous non-thread coarsened implementation to continue our optimization.
 
-## Iteration 6: Load Vectorization
+## Iteration 5: Load Vectorization
 
 Similar to our [matmul optimization](https://jiajiunn.github.io/projects/mmgpuoptimization), we also try vectorizing the float32 load operations with float4 loads instead. This requires several changes:
 1. Updating the memory loading/writing to operate on groups of four consecutive fp32 values
