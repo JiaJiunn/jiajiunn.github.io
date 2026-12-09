@@ -268,7 +268,7 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 
 </details>
 
-This runs for **1.90 ms**, at the 90.3rd percentile.
+This runs for **1.90 ms**, at the 90.3rd percentile. SM throughput is 21.7% and DRAM throughput 64.3%.
 
 ## Iteration 4: Thread Coarsening (1D)
 
@@ -339,7 +339,7 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 
 Note that one difference from matmul is that, with XOR swizzling, it would be more beneficial to only do 1D thread coarsening. 2D tiling is not worth it because coarsening along the `y`-axis already reduces thread count while keeping each warp on consecutive `x` positions. Coarsening along the `x`-axis as well won't offer additional input reuse, but instead could affect our current coalesced global accesses set-up.
 
-After tuning `ROW_COARSENING_FACTOR`, the above code runs for **2.0 ms** at the 84.7th percentile.
+After tuning `ROW_COARSENING_FACTOR`, the above code runs for **2.0 ms** at the 84.7th percentile. SM throughput is 17.2% and DRAM throughput 65.6%.
 
 With loop unrolling:
 
@@ -544,11 +544,11 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 
 </details>
 
-This runs for **1.98 ms** at the 85.7th percentile.
+This runs for **1.98 ms** at the 85.7th percentile. SM throughput is 8.1% and DRAM throughput 67.8%.
 
 ## Fine-Tuning & Final Touch-Ups
 
-We fine-tune the tile size with load vectorization enabled, and finally get a runs of **1.80 ms** at the 99.4th percentile.
+We fine-tune the tile size with load vectorization enabled, and finally get a runs of **1.80 ms** at the 99.4th percentile. SM throughput is 21.3% and DRAM throughput is 69.1%.
 
 <details markdown="1" style="margin-bottom: 0.5rem;">
 <summary class="code-toggle">Show code</summary>
