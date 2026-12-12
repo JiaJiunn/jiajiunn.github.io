@@ -328,8 +328,10 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 </details>
 
 This runs for **1.94 ms**, at the 87.5th percentile. The performance for both implementations are similar, but here I am more inclined to iterate on top of the XOR swizzling implementation for two reasons:
+
 1. The extra column uses additional shared memory, which could affect performance if we increase the shared tile size during tuning
 2. The extra column also causes consecutive rows to not align to 16-byte boundaries, so I'm not sure if this will affect shared memory access performance.
+
 Therefore, the next iterations all are built on top of our earlier XOR swizzling version.
 
 ## Iteration 4: Thread Coarsening (1D)
