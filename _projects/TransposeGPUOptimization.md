@@ -205,7 +205,7 @@ This runs for **2.61 ms**, at the 66.9th percentile.
 
 ## Iteration 3: Memory Swizzling
 
-To be honest, the main reason I wanted to play around with transpose optimization is to explore implementing memory swizzling ([good introduction](https://leimao.github.io/blog/CUDA-Shared-Memory-Swizzling/)) in order to avoid memory bank collisions. In the implementations above, since we are reading column-by-column across the shared memory tile, each read is a `TILE_SIZE`-way memory bank conflict. There are multiple ways to completely remove this conflict, such as simply adding an extra column to the shared memory tile, but here I want to try implementing XOR swizzling.
+To be honest, the main reason I wanted to play around with transpose optimization is to explore implementing memory swizzling ([good introduction](https://leimao.github.io/blog/CUDA-Shared-Memory-Swizzling/)) in order to avoid memory bank collisions. In the implementations above, since we are reading column-by-column across the shared memory tile, each read is a `TILE_SIZE`-way memory bank conflict. There are multiple ways to completely remove this conflict, but here I want to try implementing XOR swizzling.
 
 The core idea is that we can change where each element lives in shared memory by XOR-ing its column index with its row index. We store the logical element `tile[row][col]` at `tile[row][col ^ row]` and use the same mapping to find it when reading the tile back. Since XOR is self-inverse, applying it twice with the same value recovers the original:
 ```
@@ -269,6 +269,68 @@ extern "C" void solve(const float* input, float* output, int rows, int cols) {
 </details>
 
 This runs for **1.90 ms**, at the 90.3rd percentile. SM throughput is 21.7% and DRAM throughput 64.3%.
+
+While the above solution works well to avoid memory bank conflicts, there is actually an alternative that is much simpler to understand -- we can just add an extra column to the shared tile. This works because the extra column changes the stride between rows, in our example from 32 to 33. So when a warp reads down a column, its 32 lanes now hit 32 distinct banks. Note that the extra column is just padding, and the logical tile still remains `32 × 32`.
+
+![Tile Padding Swizzling Diagram](/assets/transpose/tile_padding_swizzling_diagram.png)
+
+<details markdown="1" style="margin-bottom: 0.5rem;">
+<summary class="code-toggle">Show code</summary>
+
+```cpp
+#include <cuda_runtime.h>
+
+const int TILE_SIZE = 32;
+const int TILE_SWIZZLED_COLS = TILE_SIZE + 1;
+
+__global__ void matrix_transpose_kernel(const float* input, float* output, int rows, int cols) {
+    const int tx = threadIdx.x;
+    const int ty = threadIdx.y;
+    const int col = blockIdx.x * TILE_SIZE + tx; // for memory coalesced read
+    const int row = blockIdx.y * TILE_SIZE + ty;
+
+    __shared__ float tile[TILE_SIZE * TILE_SWIZZLED_COLS];
+
+    // step 1: global -> shared memory
+    if (row < rows && col < cols) {
+        // tile[ty][tx] = input[row][col]
+        tile[ty * TILE_SWIZZLED_COLS + tx] = input[row * cols + col];
+    }
+
+    // remember to sync threads
+    __syncthreads();
+
+    // step 2: shared memory -> global
+    // transpose blocks without changing thread index
+    const int out_col = blockIdx.y * TILE_SIZE + tx;
+    const int out_row = blockIdx.x * TILE_SIZE + ty;
+    // within blocks, transpose again thread index for memory coalesced write
+    // note: number of output rows and cols are swapped
+    if (out_row < cols && out_col < rows) {
+        // output[output_row][output_col] = tile[tx][ty]
+        // note: number of output columns is rows
+        output[out_row * rows + out_col] = tile[tx * TILE_SWIZZLED_COLS + ty];
+    }
+
+}
+
+// input, output are device pointers (i.e. pointers to memory on the GPU)
+extern "C" void solve(const float* input, float* output, int rows, int cols) {
+    dim3 threadsPerBlock(TILE_SIZE, TILE_SIZE);
+    dim3 blocksPerGrid((cols + threadsPerBlock.x - 1) / threadsPerBlock.x,
+                       (rows + threadsPerBlock.y - 1) / threadsPerBlock.y);
+
+    matrix_transpose_kernel<<<blocksPerGrid, threadsPerBlock>>>(input, output, rows, cols);
+    cudaDeviceSynchronize();
+}
+```
+
+</details>
+
+This runs for **1.94 ms**, at the 87.5th percentile. The performance for both implementations are similar, but here I am more inclined to iterate on top of the XOR swizzling implementation for two reasons:
+1. The extra column uses additional shared memory, which could affect performance if we increase the shared tile size during tuning
+2. The extra column also causes consecutive rows to not align to 16-byte boundaries, so I'm not sure if this will affect shared memory access performance.
+Therefore, the next iterations all are built on top of our earlier XOR swizzling version.
 
 ## Iteration 4: Thread Coarsening (1D)
 
