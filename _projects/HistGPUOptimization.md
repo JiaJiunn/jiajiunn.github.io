@@ -2,8 +2,8 @@
 name: Histogram GPU Optimization
 order: 3
 tools: [CUDA]
-image: /assets/yolo/test.png
-description: Parallel Histogramming on GPU
+image: /assets/histogram/histogram_cover.png
+description: Parallel Histogramming
 ---
 
 <style>

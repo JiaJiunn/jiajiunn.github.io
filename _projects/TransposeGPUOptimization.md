@@ -1,8 +1,9 @@
 ---
 name: Transpose GPU Optimization
+order: 2
 tools: [CUDA]
 image: /assets/transpose/transpose_cover.png
-description: Exploring optimizing data movement
+description: 
 ---
 
 <style>
