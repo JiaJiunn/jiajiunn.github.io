@@ -1,5 +1,6 @@
 ---
 name: MM GPU Optimization
+order: 1
 tools: [CUDA]
 image: /assets/MM/MM_cover.png
 description: Writing the fastest matmul on LeetGPU
