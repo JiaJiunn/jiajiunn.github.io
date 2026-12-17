@@ -45,9 +45,30 @@ details[open] > .code-toggle {
 
 GPU histogramming is another interesting optimization problem because unlike our previous [matmul](https://jiajiunn.github.io/projects/mmgpuoptimization) and [transpose](https://jiajiunn.github.io/projects/transposegpuoptimization) optimizations, histogramming performance depends heavily on the distribution of input data, not just input size.
 
+## Baseline Code
+
+Let's start with LeetGPU’s histogramming problem: given an input array of `N` integers, where each integer lies within the range `[0, num_bins)`, we want to count the number of occurrences of each integer value.
+
+A basic CPU implementation would be:
+```cpp
+void histogram_cpu(const int* input, int* histogram, int N, int num_bins) {
+    // Initialize histogram bins
+    for (int bin = 0; bin < num_bins; bin++) {
+        histogram[bin] = 0;
+    }
+
+    // Accumulate occurrences
+    for (int i = 0; i < N; i++) {
+        histogram[input[i]]++;
+    }
+}
+```
+
+Now, let's move this logic onto GPU device and iterate on a few optimizations.
+
 ## Iteration 1: Naive GPU with Atomics
 
-As a starting point, we naively move the histogram logic onto GPU, and assign one thread to process each element. Since multiple threads can access the same bin simultaneously, we need to use `atomicAdd`:
+As a starting point, we naively move the histogram logic above onto GPU, and assign one thread to process each element. Since multiple threads can access the same bin simultaneously, we need to use `atomicAdd`:
 
 <details markdown="1" style="margin-bottom: 0.5rem;">
 <summary class="code-toggle">Show code</summary>
